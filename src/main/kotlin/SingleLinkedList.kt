@@ -38,14 +38,14 @@ class SingleLinkedList : CustomList {
     }
 
     override fun addFirst(element: Int) {
+        val newNode = Node(element)
         if (length == 0) {
-            head?.value = element
-            tail?.value = element
+            head = newNode
+            tail = newNode
+        } else {
+            newNode.next = head
+            head = newNode
         }
-
-        var newNode = Node(element)
-        newNode.next = head
-        head = newNode
         length++
     }
 
@@ -91,6 +91,9 @@ class SingleLinkedList : CustomList {
         var currNode = head?.next
         while (currNode != null) {
             if (currNode.value == element) {
+                if (currNode == tail) {
+                    tail = preNode
+                }
                 preNode?.next = currNode.next
                 length--
                 return true

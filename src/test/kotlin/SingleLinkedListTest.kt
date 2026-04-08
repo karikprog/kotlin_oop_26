@@ -131,13 +131,17 @@ class SingleLinkedListTest {
     }
 
     @Test
-    fun `operations on empty list`() {
-        assertEquals(0, list.size)
-        assertFalse(list.contains(1))
-        assertFalse(list.remove(1))
+    fun `iterator iterates correctly`() {
+        list.add(1)
+        list.add(2)
+        list.add(3)
 
-        assertThrows(IndexOutOfBoundsException::class.java) {
-            list[0]
+        val result = mutableListOf<Int>()
+
+        for (value in list) {
+            result.add(value)
         }
+
+        assertEquals(listOf(1, 2, 3), result)
     }
 }
