@@ -1,8 +1,13 @@
 package org.example
 
-import kotlin.concurrent.thread
 
 class SingleLinkedList : CustomList {
+
+    private class Node(value: Int) {
+        var value: Int = value
+        var next: Node? = null
+    }
+
     private var head: Node? = null
     private var tail: Node? = null
     private var length = 0
@@ -13,22 +18,22 @@ class SingleLinkedList : CustomList {
     override fun add(element: Int) {
         val newNode = Node(element)
         if (length == 0) {
-            length++
             head = newNode
-            tail = newNode
-            return
+        } else {
+            tail?.next = newNode
         }
-        tail?.next = newNode
+
         tail = newNode
         length++
     }
 
     override operator fun set(index: Int, value: Int) {
-        if (index > length - 1) {
+        if (index > length - 1 || index < 0) {
             throw IndexOutOfBoundsException("Index $index, size $length")
         }
         if (index == length - 1) {
             tail?.value = value
+            return
         }
         var currVal = head
         for (i in 0 until index) {
@@ -50,7 +55,7 @@ class SingleLinkedList : CustomList {
     }
 
     override operator fun get(index: Int): Int {
-        if (index > length - 1) {
+        if (index > length - 1 || index < 0) {
             throw IndexOutOfBoundsException("Index $index, size $length")
         }
         var currNode = head
@@ -58,7 +63,7 @@ class SingleLinkedList : CustomList {
             currNode = currNode?.next
         }
 
-        return currNode!!.value
+        return currNode?.value ?: throw IllegalStateException("List structure is corrupted")
     }
 
     override fun indexOf(element: Int): Int {
@@ -129,7 +134,3 @@ class SingleLinkedList : CustomList {
     }
 }
 
-class Node(value: Int) {
-    var value: Int = value
-    var next: Node? = null
-}
